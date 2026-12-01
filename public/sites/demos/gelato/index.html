@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גלידה ים · אילת | אתר לדוגמה BS-SIMPLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#ffe9dc; --ink:#2b0f1e; --accent:#ff4f79; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Rubik",Arial,sans-serif; background:var(--bg); color:var(--ink); transition:background-color .7s ease; overflow-x:hidden; }
+  a { color:inherit; }
+  .demo { position:fixed; bottom:14px; left:14px; z-index:90; font-size:12px; background:rgba(0,0,0,.08); padding:6px 12px; border-radius:999px; text-decoration:none; backdrop-filter:blur(8px); }
+  nav { position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center; padding:16px 24px; }
+  .logo { font-weight:900; font-size:24px; letter-spacing:-1px; }
+  .logo i { font-style:normal; color:var(--accent); }
+  .pill { background:var(--ink); color:#fff; text-decoration:none; padding:10px 20px; border-radius:999px; font-weight:600; font-size:15px; }
+
+  .hero { min-height:88svh; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:24px; padding:0 24px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:clamp(56px,10vw,140px); line-height:.88; margin:0; font-weight:900; letter-spacing:-4px; }
+  h1 span { color:var(--accent); display:block; }
+  .hero p { font-size:clamp(18px,2vw,22px); max-width:30ch; margin:24px 0 32px; opacity:.75; }
+  /* CSS ice-cream cone */
+  .cone-wrap { position:relative; height:min(70vh,560px); display:grid; place-items:center; }
+  .cone { position:relative; width:min(60vw,300px); aspect-ratio:3/5; animation:float 5s ease-in-out infinite; }
+  .scoop { position:absolute; left:50%; transform:translateX(-50%); border-radius:50%; }
+  .s1 { width:88%; aspect-ratio:1; top:30%; background:radial-gradient(circle at 35% 30%,#fff3f6,#ffb3c7 45%,#ff6f94); }
+  .s2 { width:80%; aspect-ratio:1; top:12%; background:radial-gradient(circle at 35% 30%,#fffbe8,#ffe08a 45%,#f5b62e); }
+  .s3 { width:70%; aspect-ratio:1; top:-4%; background:radial-gradient(circle at 35% 30%,#f2ffe9,#a8e6a1 45%,#4fb36b); }
+  .waffle { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:80%; height:52%; clip-path:polygon(0 0,100% 0,50% 100%); background:repeating-linear-gradient(45deg,#d99a4e 0 14px,#c4843a 14px 16px),#d99a4e; }
+  .waffle::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(-45deg,transparent 0 14px,#b8772f 14px 16px); }
+  .sprinkle { position:absolute; width:8px; height:3px; border-radius:2px; }
+  @keyframes float { 50% { transform:translateY(-14px) rotate(-2deg); } }
+  @media (max-width:820px) { .hero { grid-template-columns:1fr; text-align:center; padding-top:20px; } .hero p { margin-inline:auto; } .cone-wrap { height:360px; } }
+
+  section { padding:120px 24px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  h2 { font-size:clamp(40px,7vw,96px); line-height:.95; margin:0 0 40px; font-weight:900; letter-spacing:-3px; }
+
+  /* horizontal flavors */
+  .flavors { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:10px 24px 30px; margin:0 -24px; scrollbar-width:none; }
+  .flavors::-webkit-scrollbar { display:none; }
+  .fl { flex:0 0 min(78vw,320px); scroll-snap-align:center; border-radius:36px; padding:32px 28px; min-height:420px; display:flex; flex-direction:column; justify-content:space-between; color:var(--ink); transition:transform .3s; }
+  .fl:hover { transform:translateY(-6px) rotate(-1deg); }
+  .fl .ball { width:150px; height:150px; border-radius:50%; margin:0 auto; box-shadow:inset -18px -18px 40px rgba(0,0,0,.12); }
+  .fl h3 { font-size:32px; margin:0; font-weight:800; }
+  .fl p { margin:6px 0 0; opacity:.7; }
+  .fl .tag { align-self:flex-start; background:rgba(255,255,255,.6); font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px; }
+
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .stat { background:rgba(255,255,255,.5); border-radius:32px; padding:36px 28px; }
+  .stat b { font-size:clamp(48px,7vw,88px); font-weight:900; letter-spacing:-2px; display:block; line-height:1; }
+  @media (max-width:760px) { .stats { grid-template-columns:1fr; } }
+
+  .visit { background:var(--ink); color:#fff; border-radius:44px; padding:clamp(32px,6vw,80px); display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:end; }
+  .visit h2 { color:#fff; margin:0; }
+  .visit ul { list-style:none; padding:0; margin:0; display:grid; gap:12px; font-size:19px; }
+  .visit .pill { background:var(--accent); display:inline-block; margin-top:20px; }
+  @media (max-width:760px) { .visit { grid-template-columns:1fr; } }
+  footer { text-align:center; font-size:13px; opacity:.6; padding:40px 16px 60px; }
+
+  .r { opacity:0; transform:translateY(50px) scale(.97); transition:all .9s cubic-bezier(.2,.8,.2,1); }
+  .r.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .r { opacity:1; transform:none; transition:none; } .cone { animation:none; } }
+</style>
+</head>
+<body>
+<a class="demo" href="../../index.html">אתר לדוגמה · BS-SIMPLE ←</a>
+<nav><div class="logo">גלידה<i>ים</i></div><a class="pill" href="#visit">איפה אנחנו?</a></nav>
+
+<header class="hero" data-bg="#ffe9dc">
+  <div>
+    <h1 class="r">קר בחוץ?<span>לא באילת.</span></h1>
+    <p class="r">גלידה איטלקית שמכינים כל בוקר מחדש, מחלב מקומי ופירות אמיתיים. 3 דקות מהטיילת.</p>
+    <a class="pill r" href="#flavors">לטעמים של היום ←</a>
+  </div>
+  <div class="cone-wrap" aria-hidden="true"><div class="cone" id="cone"><div class="waffle"></div><div class="scoop s1"></div><div class="scoop s2"></div><div class="scoop s3"></div></div></div>
+</header>
+
+<section id="flavors" data-bg="#fff4c9">
+  <div class="wrap">
+    <h2 class="r">הטעמים<br>של היום.</h2>
+    <div class="flavors">
+      <div class="fl r" style="background:#ffd1dc"><span class="tag">הכי נמכר</span><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fff,#ff8fab)"></div><div><h3>תות שדה</h3><p>תותים מהערבה, בלי צבע מאכל.</p></div></div>
+      <div class="fl r" style="background:#d9f5d0"><span class="tag">טבעוני</span><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fff,#7ccf7a)"></div><div><h3>פיסטוק סיציליאני</h3><p>פיסטוק אמיתי, קלוי במקום.</p></div></div>
+      <div class="fl r" style="background:#ffe7b8"><span class="tag">חדש</span><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fff,#f5b33b)"></div><div><h3>מנגו-צ׳ילי</h3><p>חמוץ, מתוק ועם עקיצה קטנה.</p></div></div>
+      <div class="fl r" style="background:#e3d6ff"><span class="tag">קלאסי</span><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fff,#9b7be0)"></div><div><h3>פירות יער</h3><p>אוכמניות, פטל ודומדמניות.</p></div></div>
+      <div class="fl r" style="background:#f2e1d0"><span class="tag">פרימיום</span><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fff,#8a5a3c)"></div><div><h3>שוקולד 70%</h3><p>שוקולד בלגי מריר ועשיר.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section data-bg="#d8f3ff">
+  <div class="wrap">
+    <h2 class="r">במספרים.</h2>
+    <div class="stats">
+      <div class="stat r"><b data-count="24">0</b>טעמים מתחלפים</div>
+      <div class="stat r"><b data-count="6">0</b>שעות הכנה כל בוקר</div>
+      <div class="stat r"><b data-count="0">0</b>חומרים משמרים</div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" data-bg="#ffe9dc">
+  <div class="wrap">
+    <div class="visit r">
+      <h2>בואו<br>לטעום.</h2>
+      <div>
+        <ul><li>📍 הטיילת הצפונית, אילת</li><li>🕘 כל יום 11:00–24:00</li><li>🛵 משלוחים בוולט ובוואטסאפ</li></ul>
+        <a class="pill" href="#" onclick="alert('באתר אמיתי: נפתח ניווט ב-Waze');return false;">ניווט ב-Waze</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>"גלידה ים" הוא עסק בדיוני. זהו אתר לדוגמה שנבנה ע״י BS-SIMPLE פתרונות יצירתיים.</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in');
+    e.target.querySelectorAll?.('[data-count]').forEach(c => { const t = +c.dataset.count; let n = 0; const st = setInterval(() => { n++; c.textContent = Math.min(n, t); if (n >= t) clearInterval(st); }, 50); });
+  }), { threshold: .3 });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+  // background color changes per section
+  const bgObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.body.style.backgroundColor = e.target.dataset.bg; }), { threshold: .5 });
+  document.querySelectorAll('[data-bg]').forEach(s => bgObs.observe(s));
+  // sprinkles
+  const cone = document.getElementById('cone'), cols = ['#ff4f79','#3fb4ff','#ffd23f','#7ae582','#a66cff'];
+  for (let i = 0; i < 26; i++) { const s = document.createElement('i'); s.className = 'sprinkle'; s.style.cssText = `background:${cols[i%5]};top:${4+Math.random()*48}%;left:${18+Math.random()*64}%;transform:rotate(${Math.random()*180}deg)`; cone.appendChild(s); }
+</script>
+</body>
+</html>

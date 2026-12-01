@@ -9,6 +9,7 @@ import { Legal as LegalA } from './A';
 const Legal = () => <LegalA className="text-stone-500" />;
 import './D.css';
 import { HOME_TO_PRODUCT, PRODUCTS, P } from '../site/products';
+const WEB = { he: 'בניית אתרים לעסקים', en: 'Websites for business', ar: 'مواقع للأعمال', ru: 'Сайты для бизнеса' };
 
 export default function ThemeD({ lang, setLang, rtl, site }) {
   const { T, storeApps, webApps, loading } = site;
@@ -19,7 +20,7 @@ export default function ThemeD({ lang, setLang, rtl, site }) {
       <nav className="sticky top-0 z-40 backdrop-blur-xl bg-[#f6f1e8]/75 border-b border-stone-900/10">
         <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
           <a href="#top" className="flex items-center gap-2 font-black tracking-tight text-lg"><img src="/brand/monogram.svg" alt="bs-simple" className="w-11 h-11" /> BS-SIMPLE</a>
-          <div className="hidden md:flex gap-6 text-sm text-stone-600"><a href="#apps" className="hover:text-orange-700">{T.ourApps}</a><a href="#projects" className="hover:text-orange-700">{T.projects}</a><a href="/apps" className="hover:text-orange-700">/apps</a></div>
+          <div className="hidden md:flex gap-6 text-sm text-stone-600"><a href="#apps" className="hover:text-orange-700">{T.ourApps}</a><a href="#projects" className="hover:text-orange-700">{T.projects}</a><a href="/apps" className="hover:text-orange-700">/apps</a><a href="/sites/" className="font-bold text-orange-700 hover:text-orange-900">{t4(WEB, lang)}</a></div>
           <div className="flex items-center gap-2"><LangSwitch lang={lang} setLang={setLang} className="bg-stone-900/5 border border-stone-900/15" /><a href="#/admin" title={T.admin} className="p-2 rounded-full hover:bg-stone-900/10 text-stone-600"><Settings size={16} /></a></div>
         </div>
       </nav>
@@ -33,6 +34,7 @@ export default function ThemeD({ lang, setLang, rtl, site }) {
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <a href="#apps" className="td-btn-primary">{T.ourApps}</a>
           <a href="#projects" className="td-btn-ghost">{T.viewProjects}</a>
+          <a href="/sites/" className="td-btn-ghost">{t4(WEB, lang)} {rtl ? '←' : '→'}</a>
         </div>
         <div className="mt-14 flex justify-center -space-x-3 rtl:space-x-reverse">
           {storeApps.map(a => <img key={a.id} src={`/apps/icons/${a.icon}`} alt={a.title} className="w-12 h-12 md:w-16 md:h-16 rounded-2xl ring-4 ring-[#f6f1e8] shadow-xl td-float" />)}

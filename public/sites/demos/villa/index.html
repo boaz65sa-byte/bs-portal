@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desert Pearl Villa · אילת | אתר לדוגמה BS-SIMPLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#07090c; --fg:#f5f2ec; --mut:#9a9488; --gold:#e8b46a; --sea:#1d6f8f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Heebo",Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; }
+  .demo { position:fixed; bottom:14px; left:14px; z-index:90; font-size:12px; background:rgba(255,255,255,.12); backdrop-filter:blur(10px); padding:6px 12px; border-radius:999px; text-decoration:none; }
+  nav { position:fixed; inset:0 0 auto; z-index:80; display:flex; justify-content:space-between; align-items:center; padding:18px 24px; mix-blend-mode:difference; }
+  nav b { letter-spacing:4px; font-weight:600; font-size:14px; }
+  nav button { background:none; border:1px solid currentColor; color:inherit; font:inherit; font-size:13px; padding:6px 14px; border-radius:999px; cursor:pointer; }
+
+  /* HERO — sunset over the Red Sea, pure CSS */
+  .hero { position:relative; height:100svh; min-height:620px; overflow:hidden; display:grid; place-items:center; text-align:center; }
+  .sky { position:absolute; inset:0; background:linear-gradient(180deg,#130f2a 0%,#47234d 30%,#c2554a 55%,#f0a25a 66%,#1b4a5f 66.2%,#0c2533 100%); }
+  .sun { position:absolute; width:min(42vw,360px); aspect-ratio:1; border-radius:50%; left:50%; top:66%; transform:translate(-50%,-50%); background:radial-gradient(circle,#ffe2a8 0%,#ffb163 45%,rgba(255,140,80,0) 70%); filter:blur(2px); }
+  .mount { position:absolute; bottom:34%; left:0; width:100%; height:22%; }
+  .glint { position:absolute; left:50%; top:67%; width:min(30vw,260px); height:30%; transform:translateX(-50%); background:repeating-linear-gradient(180deg,rgba(255,200,130,.55) 0 3px,transparent 3px 14px); mask:linear-gradient(180deg,#000,transparent); opacity:.6; }
+  .hero-txt { position:relative; z-index:2; padding:0 16px; margin-top:-14vh; }
+  .eyebrow { letter-spacing:6px; font-size:13px; color:#ffd9a8; font-weight:600; }
+  h1 { font-size:clamp(48px,11vw,150px); font-weight:900; line-height:.92; margin:14px 0 0; letter-spacing:-3px; }
+  .scroll { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); font-size:12px; letter-spacing:3px; color:#cfc6b8; z-index:2; }
+
+  section { padding:min(18vh,160px) 24px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  .big { font-size:clamp(34px,6.4vw,84px); line-height:1.02; font-weight:800; letter-spacing:-2px; margin:0; }
+  .big span { color:var(--mut); }
+  .lead { color:var(--mut); font-size:clamp(18px,2vw,22px); max-width:52ch; line-height:1.6; margin:24px 0 0; font-weight:300; }
+
+  /* sticky number story */
+  .story { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .story .stick { position:sticky; top:20vh; height:max-content; }
+  .story .num { font-size:clamp(90px,16vw,220px); font-weight:900; line-height:.85; background:linear-gradient(180deg,var(--gold),#7a4b1c); -webkit-background-clip:text; background-clip:text; color:transparent; transition:opacity .4s; }
+  .story .items > div { min-height:55vh; display:flex; flex-direction:column; justify-content:center; border-top:1px solid #222; }
+  .story h3 { font-size:clamp(26px,3vw,38px); margin:0 0 10px; }
+  .story p { color:var(--mut); margin:0; font-size:18px; line-height:1.6; }
+  @media (max-width:760px) { .story { grid-template-columns:1fr; } .story .stick { position:relative; top:0; } .story .items > div { min-height:auto; padding:40px 0; } }
+
+  /* gallery */
+  .gal { display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:180px; gap:12px; }
+  .gal div { border-radius:22px; position:relative; overflow:hidden; }
+  .gal div::after { content:attr(data-l); position:absolute; bottom:14px; right:16px; font-size:14px; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.5); }
+  .g1 { grid-column:span 4; grid-row:span 2; background:radial-gradient(120% 90% at 70% 10%,#5fc2d6 0%,#1d6f8f 40%,#0b2b3a 100%); }
+  .g2 { grid-column:span 2; background:linear-gradient(160deg,#e9d3b1,#a77b4c); }
+  .g3 { grid-column:span 2; background:linear-gradient(200deg,#2a1d3b,#c96a4d); }
+  .g4 { grid-column:span 3; background:linear-gradient(120deg,#0f3d2e,#6fae7f); }
+  .g5 { grid-column:span 3; background:radial-gradient(circle at 30% 30%,#ffd28a,#b4582d 60%,#2b1611); }
+  @media (max-width:760px) { .gal { grid-template-columns:1fr 1fr; grid-auto-rows:150px; } .gal div { grid-column:span 1 !important; grid-row:span 1 !important; } .g1 { grid-column:span 2 !important; } }
+
+  /* booking */
+  .book { background:linear-gradient(180deg,#0d1116,#11161d); border:1px solid #1e252e; border-radius:32px; padding:clamp(28px,5vw,64px); display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; }
+  .price { font-size:clamp(56px,8vw,96px); font-weight:900; letter-spacing:-2px; line-height:1; }
+  .price small { font-size:20px; font-weight:400; color:var(--mut); }
+  form { display:grid; gap:12px; }
+  input, select { background:#0a0d11; border:1px solid #2a323c; color:var(--fg); padding:14px 16px; border-radius:14px; font:inherit; font-size:16px; width:100%; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .btn { background:var(--fg); color:#000; border:0; padding:16px; border-radius:999px; font:inherit; font-weight:800; font-size:17px; cursor:pointer; transition:transform .2s; }
+  .btn:hover { transform:scale(1.02); }
+  @media (max-width:760px) { .book { grid-template-columns:1fr; } }
+
+  footer { text-align:center; color:#5d584f; font-size:13px; padding:40px 16px 60px; }
+  footer a { color:var(--gold); }
+
+  /* reveal */
+  .r { opacity:0; transform:translateY(40px); transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .r.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .r { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<a class="demo" href="../../index.html">אתר לדוגמה · BS-SIMPLE ←</a>
+<nav><b>DESERT PEARL</b><button id="lang" type="button">EN</button></nav>
+
+<header class="hero">
+  <div class="sky"></div><div class="sun" id="sun"></div><div class="glint"></div>
+  <svg class="mount" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 L0 170 L140 90 L260 160 L380 60 L520 150 L640 110 L780 190 L900 80 L1040 170 L1180 100 L1300 160 L1440 120 L1440 300Z" fill="#2a1730" opacity=".9"/><path d="M0 300 L0 220 L200 150 L360 210 L560 140 L760 220 L980 160 L1200 230 L1440 180 L1440 300Z" fill="#160d1d"/></svg>
+  <div class="hero-txt">
+    <div class="eyebrow r" data-he="וילת בוטיק · אילת" data-en="BOUTIQUE VILLA · EILAT">וילת בוטיק · אילת</div>
+    <h1 class="r" data-he="הים. ההרים.<br>השקט." data-en="Sea. Mountains.<br>Silence.">הים. ההרים.<br>השקט.</h1>
+  </div>
+  <div class="scroll" data-he="גללו ↓" data-en="SCROLL ↓">גללו ↓</div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="big r" data-he="לא עוד חדר.<br><span>חוויה שמתחילה בשקיעה ונגמרת בצלילה.</span>" data-en="Not just a room.<br><span>An experience that starts at sunset and ends with a dive.</span>">לא עוד חדר.<br><span>חוויה שמתחילה בשקיעה ונגמרת בצלילה.</span></p>
+    <p class="lead r" data-he="ארבעה חדרי שינה, בריכה פרטית מחוממת ונוף פתוח למפרץ. עשר דקות מהחוף, עולם שלם מהשגרה." data-en="Four bedrooms, a heated private pool and an open view of the gulf. Ten minutes from the beach, a world away from routine.">ארבעה חדרי שינה, בריכה פרטית מחוממת ונוף פתוח למפרץ. עשר דקות מהחוף, עולם שלם מהשגרה.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap story">
+    <div class="stick"><div class="num" id="num">04</div></div>
+    <div class="items">
+      <div data-n="04" class="r"><h3 data-he="חדרי שינה" data-en="Bedrooms">חדרי שינה</h3><p data-he="כל חדר עם מקלחת פרטית, מצעי מלון ומיזוג שקט." data-en="Each with a private shower, hotel linens and silent AC.">כל חדר עם מקלחת פרטית, מצעי מלון ומיזוג שקט.</p></div>
+      <div data-n="12" class="r"><h3 data-he="מטר בריכה" data-en="Metre pool">מטר בריכה</h3><p data-he="מחוממת כל השנה, עם תאורת לילה וג׳קוזי צמוד." data-en="Heated all year, with night lighting and a jacuzzi.">מחוממת כל השנה, עם תאורת לילה וג׳קוזי צמוד.</p></div>
+      <div data-n="10" class="r"><h3 data-he="דקות מהים" data-en="Minutes to the sea">דקות מהים</h3><p data-he="שמורת האלמוגים, הטיילת וחוף מוסה, כולם במרחק נסיעה קצרה." data-en="Coral reserve, promenade and Mosh beach, all a short drive away.">שמורת האלמוגים, הטיילת וחוף מוסה, כולם במרחק נסיעה קצרה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="big r" style="margin-bottom:40px" data-he="תראו בעצמכם." data-en="See for yourself.">תראו בעצמכם.</p>
+    <div class="gal">
+      <div class="g1 r" data-l="הבריכה בשקיעה"></div><div class="g2 r" data-l="הסלון"></div>
+      <div class="g3 r" data-l="מרפסת הגג"></div><div class="g4 r" data-l="הגינה"></div><div class="g5 r" data-l="ארוחת בוקר"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="book r">
+      <div>
+        <div class="eyebrow" data-he="הזמנה ישירה. בלי עמלות." data-en="BOOK DIRECT. NO FEES.">הזמנה ישירה. בלי עמלות.</div>
+        <div class="price">₪2,400 <small data-he="/ לילה" data-en="/ night">/ לילה</small></div>
+        <p class="lead" data-he="מינימום 2 לילות. מחיר מיוחד לאמצע שבוע." data-en="2-night minimum. Special midweek rates.">מינימום 2 לילות. מחיר מיוחד לאמצע שבוע.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('באתר אמיתי: ההזמנה נשלחת ישר לוואטסאפ של בעל הווילה');">
+        <div class="row"><input type="date" aria-label="הגעה"><input type="date" aria-label="עזיבה"></div>
+        <select aria-label="אורחים"><option>2 אורחים</option><option>4 אורחים</option><option>6 אורחים</option><option>8 אורחים</option></select>
+        <input placeholder="שם מלא" aria-label="שם">
+        <button class="btn" data-he="בדיקת זמינות בוואטסאפ" data-en="Check availability on WhatsApp">בדיקת זמינות בוואטסאפ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>Desert Pearl Villa הוא עסק בדיוני. זהו אתר לדוגמה שנבנה ע״י <a href="../../index.html">BS-SIMPLE פתרונות יצירתיים</a>, וככה יכול להיראות גם האתר שלך.</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.dataset.n) document.getElementById('num').textContent = e.target.dataset.n; } }), { threshold: .45 });
+  document.querySelectorAll('.r').forEach(el => io.observe(el));
+  // parallax sun
+  const sun = document.getElementById('sun');
+  addEventListener('scroll', () => { const y = scrollY; if (y < innerHeight) sun.style.transform = `translate(-50%, calc(-50% + ${y * .35}px))`; }, { passive: true });
+  // HE / EN
+  let en = false;
+  document.getElementById('lang').onclick = (e) => {
+    en = !en; document.documentElement.lang = en ? 'en' : 'he'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+    e.target.textContent = en ? 'עב' : 'EN';
+    document.querySelectorAll('[data-he]').forEach(el => el.innerHTML = el.dataset[en ? 'en' : 'he']);
+  };
+</script>
+</body>
+</html>
